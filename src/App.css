@@ -5,7 +5,7 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: #444;
   color: #fff;
 }
@@ -75,7 +75,9 @@ body {
 .hero-section {
   position: relative;
   height: 400px;
-  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80")
+      no-repeat center center;
   background-size: cover;
   display: flex;
   align-items: center;
@@ -117,7 +119,7 @@ body {
   justify-content: space-between;
   align-items: center;
   color: #333;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .meal-info h3 {
@@ -199,7 +201,7 @@ body {
   border-radius: 10px;
   width: 90%;
   max-width: 500px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .modal-content h2 {
@@ -299,7 +301,7 @@ body {
   background: #2c2c2c;
   color: white;
   padding: 1rem;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
   z-index: 900;
 }
 
@@ -510,4 +512,272 @@ body {
   font-size: 0.8rem;
   min-width: 18px;
   text-align: center;
+}
+
+.user-auth {
+  gap: 0.5rem;
+}
+
+.user-greeting {
+  font-weight: bold;
+  color: #333;
+}
+
+.btn-login,
+.btn-logout {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-login {
+  background: #ff5722;
+  color: #fff;
+}
+
+.btn-logout {
+  background: #eee;
+  color: #333;
+}
+
+.input-name {
+  padding: 0.25rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* === DARK/LIGHT THEME SUPPORT === */
+body.light {
+  background: #f5f5f5;
+  color: #222;
+}
+body.light .header {
+  background: #8b3a00;
+}
+body.light .header h1 {
+  color: #fff;
+}
+body.light .nav {
+  background: transparent;
+}
+body.light .nav a {
+  color: #fff;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+body.light .nav a:hover,
+body.light .nav .active {
+  color: #ffd166;
+  text-decoration: underline;
+  background: none;
+}
+body.light .meal-item {
+  background: #fffbe6;
+  color: #333;
+  border: 1px solid #ffe0b2;
+}
+body.light .meal-actions button,
+body.light .add-more-btn,
+body.light .btn-order {
+  background: #8b3a00;
+  color: #fff;
+}
+body.light .btn-close {
+  background: #fff;
+  color: #8b3a00;
+  border: 1px solid #8b3a00;
+}
+body.light input,
+body.light .input-name {
+  background: #fff;
+  color: #222;
+  border: 1px solid #ccc;
+}
+body.light .cart-button {
+  background: #eee;
+  color: #222;
+}
+body.light .badge {
+  background: #d9534f;
+  color: #fff;
+}
+body.light .user-greeting {
+  color: #fff;
+}
+
+/* DARK THEME */
+body.dark {
+  background: #181818;
+  color: #f5f5f5;
+}
+body.dark .header {
+  background: #222;
+}
+body.dark .header h1 {
+  color: #ffd166;
+}
+body.dark .nav {
+  background: transparent;
+}
+body.dark .nav a {
+  color: #ffd166;
+}
+body.dark .nav .active {
+  color: #fff;
+}
+body.dark .meal-item {
+  background: #222;
+  color: #f5f5f5;
+  border: 1px solid #333;
+}
+body.dark .meal-actions button,
+body.dark .add-more-btn,
+body.dark .btn-order {
+  background: #ffd166;
+  color: #222;
+}
+body.dark .btn-close {
+  background: #222;
+  color: #ffd166;
+  border: 1px solid #ffd166;
+}
+body.dark input,
+body.dark .input-name {
+  background: #222;
+  color: #ffd166;
+  border: 1px solid #ffd166;
+}
+body.dark .cart-button {
+  background: #222;
+  color: #ffd166;
+}
+body.dark .badge {
+  background: #d9534f;
+  color: #fff;
+}
+body.dark .user-greeting {
+  color: #ffd166;
+}
+
+.header,
+.nav,
+input,
+button {
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Carrello - tema LIGHT */
+body.light .cart-sidebar {
+  background: #fffbe6;
+  color: #333;
+  border-left: 1px solid #ffe0b2;
+}
+body.light .cart-header {
+  border-bottom: 1px solid #ffe0b2;
+}
+body.light .cart-footer {
+  background: #fffbe6;
+  border-top: 2px solid #ffe0b2;
+}
+body.light .cart-item {
+  border-bottom: 1px solid #ffe0b2;
+}
+body.light .close-cart {
+  color: #8b3a00;
+}
+body.light .checkout-btn {
+  background: #8b3a00;
+  color: #fff;
+}
+body.light .remove-btn {
+  background: #d9534f;
+  color: #fff;
+}
+
+/* Carrello - tema DARK */
+body.dark .cart-sidebar {
+  background: #292929;
+  color: #ffd166;
+  border-left: 6px solid #ffd166;
+  box-shadow: -12px 0 40px 8px rgba(255, 209, 102, 0.25), 0 0 0 2px #ffd166;
+}
+body.dark .cart-sidebar .item-price,
+body.dark .cart-sidebar .item-total,
+body.dark .cart-sidebar .cart-total {
+  color: #fff;
+}
+body.dark .cart-header {
+  border-bottom: 1px solid #333;
+}
+body.dark .cart-footer {
+  background: #222;
+  border-top: 2px solid #333;
+}
+body.dark .cart-item {
+  border-bottom: 1px solid #333;
+}
+body.dark .close-cart {
+  color: #ffd166;
+}
+body.dark .checkout-btn {
+  background: #ffd166;
+  color: #222;
+}
+body.dark .remove-btn {
+  background: #d9534f;
+  color: #fff;
+}
+
+body.dark .modal-content .total-row {
+  color: #ffd166;
+}
+
+body.dark .modal-content .modal-price {
+  color: #ffd166;
+}
+
+body.dark .modal-content {
+  background: #232323;
+  color: #ffd166;
+  box-shadow: 0 4px 24px 0 rgba(255, 209, 102, 0.18);
+}
+
+body.dark .modal-content h2 {
+  color: #ffd166;
+}
+
+body.dark .modal-content .modal-price {
+  color: #ffd166;
+}
+
+body.dark .modal-content .total-row {
+  color: #ffd166;
+}
+
+body.dark .modal-content .quantity-controls button {
+  background: #ffd166;
+  color: #232323;
+  border: 1px solid #ffd166;
+}
+
+body.dark .modal-content .quantity-controls button:hover {
+  background: #fffbe6;
+  color: #8b3a00;
+}
+
+body.dark .modal-buttons .btn-close {
+  background: #232323;
+  color: #ffd166;
+  border: 1px solid #ffd166;
+}
+
+body.dark .modal-buttons .btn-order {
+  background: #ffd166;
+  color: #232323;
 }

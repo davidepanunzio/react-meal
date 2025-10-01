@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import '../App.css';
-import Header from '../components/Header';
-import HeroSection from '../components/HeroSection';
-import MealList from '../components/MealList';
-import CartModal from '../components/cart/CartModal';
-import CartSidebar from '../components/cart/CartSidebar';
+import { useState } from "react";
+import "../App.css";
+import Header from "../components/header/Header";
+import HeroSection from "../components/HeroSection";
+import MealList from "../components/MealList";
+import CartModal from "../components/cart/CartModal";
+import CartSidebar from "../components/cart/CartSidebar";
 
 interface Meal {
   id: number;
@@ -24,20 +24,52 @@ function HomePage() {
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const meals: Meal[] = [
-    { id: 1, name: 'Sushi', description: 'Pesce e verdure di prima qualità', price: 22.99 },
-    { id: 2, name: 'Schnitzel', description: 'Una specialità tedesca!', price: 16.50 },
-    { id: 3, name: 'Green Bowl', description: 'Sano... e verde...', price: 18.99 },
-    { id: 4, name: 'Hamburger', description: 'Succulento con insalata e salsa segreta', price: 12.50 },
-    { id: 5, name: 'Churros', description: 'Calde frittelle spagnole con cioccolato', price: 6.99 },
-    { id: 6, name: 'Coca Cola', description: 'Bibita fresca e frizzante', price: 3.50 },
+    {
+      id: 1,
+      name: "Sushi",
+      description: "Pesce e verdure di prima qualità",
+      price: 22.99,
+    },
+    {
+      id: 2,
+      name: "Schnitzel",
+      description: "Una specialità tedesca!",
+      price: 16.5,
+    },
+    {
+      id: 3,
+      name: "Green Bowl",
+      description: "Sano... e verde...",
+      price: 18.99,
+    },
+    {
+      id: 4,
+      name: "Hamburger",
+      description: "Succulento con insalata e salsa segreta",
+      price: 12.5,
+    },
+    {
+      id: 5,
+      name: "Churros",
+      description: "Calde frittelle spagnole con cioccolato",
+      price: 6.99,
+    },
+    {
+      id: 6,
+      name: "Coca Cola",
+      description: "Bibita fresca e frizzante",
+      price: 3.5,
+    },
   ];
 
   const addToCart = (meal: Meal, quantity: number) => {
-    setCartItems(prev => {
-      const existing = prev.find(item => item.id === meal.id);
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.id === meal.id);
       if (existing) {
-        return prev.map(item =>
-          item.id === meal.id ? { ...item, quantity: item.quantity + quantity } : item
+        return prev.map((item) =>
+          item.id === meal.id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
         );
       }
       return [...prev, { ...meal, quantity }];
@@ -45,7 +77,7 @@ function HomePage() {
   };
 
   const removeFromCart = (id: number) => {
-    setCartItems(prev => prev.filter(item => item.id !== id));
+    setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
 
   const updateQuantity = (id: number, quantity: number) => {
@@ -53,8 +85,8 @@ function HomePage() {
       removeFromCart(id);
       return;
     }
-    setCartItems(prev =>
-      prev.map(item => (item.id === id ? { ...item, quantity } : item))
+    setCartItems((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, quantity } : item))
     );
   };
 
@@ -76,14 +108,14 @@ function HomePage() {
   };
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const totalPrice = cartItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
   return (
     <div className="App">
-      <Header 
-        cartCount={totalItems} 
-        onCartClick={() => setIsCartOpen(true)} 
-      />
+      <Header cartCount={totalItems} onCartClick={() => setIsCartOpen(true)} />
       <HeroSection />
       <main>
         <MealList meals={meals} onAddToCart={openModal} />
@@ -112,4 +144,3 @@ function HomePage() {
 }
 
 export default HomePage;
-
